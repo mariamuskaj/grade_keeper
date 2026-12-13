@@ -1,0 +1,5 @@
+<h1><%= @enrollment.course.name %></h1>
+<% @enrollment.grades.includes(:assessment).each do |g| %>
+  <p><%= g.assessment.title %>: <%= g.score %></p>
+<% end %>
+<p><strong>Overall: <%= @enrollment.overall_grade %></strong></p>

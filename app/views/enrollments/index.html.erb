@@ -1,0 +1,13 @@
+<h1><%= @course.code %> students</h1>
+<table class="table">
+  <% @enrollments.each do |e| %>
+    <tr>
+      <td><%= link_to e.student.full_name, course_enrollment_grades_path(@course, e) %></td>
+      <td><%= button_to "Remove", course_enrollment_path(@course, e), method: :delete, class: "btn btn-sm btn-danger" %></td>
+    </tr>
+  <% end %>
+</table>
+<%= form_with url: course_enrollments_path(@course) do %>
+  <%= select_tag :student_id, options_from_collection_for_select(@others, :id, :full_name), class: "form-select mb-2" %>
+  <%= submit_tag "Add student", class: "btn btn-primary" %>
+<% end %>

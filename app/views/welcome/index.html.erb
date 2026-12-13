@@ -1,0 +1,19 @@
+<div data-controller="courses">
+  <h1>Courses in the last five semesters</h1>
+  <select class="form-select mb-3" data-action="courses#filter">
+    <option value="">All</option>
+    <% @semesters.each do |s| %><option><%= s %></option><% end %>
+  </select>
+  <table class="table">
+    <tr><th>Course</th><th>Semester</th><th>Students</th><th></th></tr>
+    <% @courses.each do |c| %>
+      <tr data-courses-target="row" data-semester="<%= c.semester %>">
+        <td><%= link_to "#{c.code} #{c.name}", course_enrollments_path(c) %></td>
+        <td><%= c.semester %></td>
+        <td><%= c.enrollments.size %></td>
+        <td><a href="#" data-action="courses#stats"
+               data-stats="<%= c.statistics.map { |k, v| "#{k}: #{v}" }.join("\n") %>">Statistics</a></td>
+      </tr>
+    <% end %>
+  </table>
+</div>

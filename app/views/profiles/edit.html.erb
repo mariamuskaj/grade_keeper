@@ -1,0 +1,12 @@
+<h1>Personal info</h1>
+<%= form_with model: current_user, scope: :user, url: profile_path, method: :patch do |f| %>
+  <% current_user.errors.full_messages.each do |m| %><div class="text-danger"><%= m %></div><% end %>
+  <% [:name, :surname, :email].each do |field| %>
+    <%= f.label field %> <%= f.text_field field, class: "form-control mb-2" %>
+  <% end %>
+  <%= f.label :password, "New password (leave blank to keep)" %>
+  <%= f.password_field :password, class: "form-control mb-2" %>
+  <%= f.label :password_confirmation %>
+  <%= f.password_field :password_confirmation, class: "form-control mb-2" %>
+  <%= f.submit "Save", class: "btn btn-primary" %>
+<% end %>

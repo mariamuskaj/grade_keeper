@@ -1,0 +1,6 @@
+<%= form_with model: [@course, @enrollment, @grade] do |f| %>
+  <% @grade.errors.full_messages.each do |m| %><div class="text-danger"><%= m %></div><% end %>
+  <%= f.collection_select :assessment_id, @course.assessments, :id, :title, {}, class: "form-select mb-2" %>
+  <%= f.number_field :score, placeholder: "0 to 120", class: "form-control mb-2" %>
+  <%= f.submit "Save", class: "btn btn-primary" %>
+<% end %>

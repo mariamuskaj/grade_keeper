@@ -1,0 +1,8 @@
+<h1><%= @enrollment.student.full_name %>: <%= @course.code %></h1>
+<% @grades.each do |g| %>
+  <p><%= g.assessment.title %>: <%= g.score %>
+    <%= link_to "Edit", edit_course_enrollment_grade_path(@course, @enrollment, g) %>
+    <%= button_to "Delete", course_enrollment_grade_path(@course, @enrollment, g), method: :delete, form_class: "d-inline" %></p>
+<% end %>
+<p><strong>Overall: <%= @enrollment.overall_grade %></strong></p>
+<%= link_to "Add grade", new_course_enrollment_grade_path(@course, @enrollment) %>

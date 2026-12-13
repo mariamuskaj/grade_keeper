@@ -1,0 +1,6 @@
+<%= form_with model: [@course, @assessment] do |f| %>
+  <% @assessment.errors.full_messages.each do |m| %><div class="text-danger"><%= m %></div><% end %>
+  <%= f.text_field :title, placeholder: "Title", class: "form-control mb-2" %>
+  <%= f.number_field :weight, step: 0.01, placeholder: "Weight, e.g. 0.25", class: "form-control mb-2" %>
+  <%= f.submit "Save", class: "btn btn-primary" %>
+<% end %>

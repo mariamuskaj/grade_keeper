@@ -1,0 +1,5 @@
+<h1>My courses</h1>
+<% @enrollments.each do |e| %>
+  <p><%= link_to "#{e.course.code} #{e.course.name}", my_course_path(e.course) %>:
+    overall <%= e.overall_grade %></p>
+<% end %>

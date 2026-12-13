@@ -1,0 +1,8 @@
+<h1><%= @course.code %> assessments</h1>
+<p>Total weight: <%= (@assessments.sum(&:weight) * 100).round %>% (should be 100%)</p>
+<% @assessments.each do |a| %>
+  <p><%= a.title %>: <%= (a.weight * 100).round %>%
+    <%= link_to "Edit", edit_course_assessment_path(@course, a) %>
+    <%= button_to "Delete", course_assessment_path(@course, a), method: :delete, form_class: "d-inline" %></p>
+<% end %>
+<%= link_to "New assessment", new_course_assessment_path(@course) %>
