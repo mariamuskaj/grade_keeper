@@ -1,6 +1,6 @@
 class Api::StudentsController < Api::BaseController
   before_action :require_instructor
-  before_action :set_student, only: [:show, :update, :destroy]
+  before_action :set_student, only: [ :show, :update, :destroy ]
 
   def index
     render json: Student.all.map { |s| data(s) }
@@ -31,7 +31,7 @@ class Api::StudentsController < Api::BaseController
   end
 
   def student_params
-    params.expect(student: [:name, :surname, :email, :password])
+    params.expect(student: [ :name, :surname, :email, :password ])
   end
 
   def data(s) = s.slice(:id, :name, :surname, :email)

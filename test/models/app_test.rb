@@ -17,7 +17,7 @@ class AppModelTest < ActiveSupport::TestCase
   test "overall grade is the weighted average" do
     course = Course.create!(code: "CS999", name: "Testing", semester: "Fall 2026")
     enrollment = Enrollment.create!(student: student.tap(&:save!), course: course)
-    [["Midterm", 0.25, 80], ["Project", 0.35, 70], ["Final", 0.40, 90]].each do |title, weight, score|
+    [ [ "Midterm", 0.25, 80 ], [ "Project", 0.35, 70 ], [ "Final", 0.40, 90 ] ].each do |title, weight, score|
       assessment = course.assessments.create!(title: title, weight: weight)
       enrollment.grades.create!(assessment: assessment, score: score)
     end

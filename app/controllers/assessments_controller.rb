@@ -1,7 +1,7 @@
 class AssessmentsController < ApplicationController
   before_action :require_instructor
   before_action { @course = Course.find(params[:course_id]) }
-  before_action :set_assessment, only: [:edit, :update, :destroy]
+  before_action :set_assessment, only: [ :edit, :update, :destroy ]
 
   def index
     @assessments = @course.assessments
@@ -35,7 +35,7 @@ class AssessmentsController < ApplicationController
   end
 
   def assessment_params
-    params.expect(assessment: [:title, :weight])
+    params.expect(assessment: [ :title, :weight ])
   end
 
   def save_or_render(ok, view)

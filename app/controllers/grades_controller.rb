@@ -4,7 +4,7 @@ class GradesController < ApplicationController
     @course = Course.find(params[:course_id])
     @enrollment = @course.enrollments.find(params[:enrollment_id])
   end
-  before_action :set_grade, only: [:edit, :update, :destroy]
+  before_action :set_grade, only: [ :edit, :update, :destroy ]
 
   def index
     @grades = @enrollment.grades.includes(:assessment)
@@ -38,7 +38,7 @@ class GradesController < ApplicationController
   end
 
   def grade_params
-    params.expect(grade: [:assessment_id, :score])
+    params.expect(grade: [ :assessment_id, :score ])
   end
 
   def save_or_render(ok, view)

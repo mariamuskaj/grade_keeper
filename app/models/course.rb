@@ -11,7 +11,7 @@ class Course < ApplicationRecord
 
   def self.semester_key(semester)
     term, year = semester.to_s.split
-    [year.to_i, %w[Spr Sum Fall].index(term).to_i]
+    [ year.to_i, %w[Spr Sum Fall].index(term).to_i ]
   end
 
   def self.recent_semesters(count = 5)

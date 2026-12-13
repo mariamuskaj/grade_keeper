@@ -6,11 +6,11 @@ Rails.application.routes.draw do
   delete "logout", to: "sessions#destroy"
 
   get "instructor", to: "instructor#index"
-  resource :profile, only: [:edit, :update]
+  resource :profile, only: [ :edit, :update ]
   resources :students
   resources :courses do
     resources :assessments, except: :show
-    resources :enrollments, only: [:index, :create, :destroy] do
+    resources :enrollments, only: [ :index, :create, :destroy ] do
       resources :grades, except: :show
     end
   end
